@@ -521,8 +521,7 @@ impl LlamaModel {
                 .ok_or_else(|| LlamaModelLoadError::PathToStrError(path.to_path_buf()))?;
             cstrs.push(CString::new(path)?);
         }
-        let mut ptrs: Vec<*const std::os::raw::c_char> =
-            cstrs.iter().map(|c| c.as_ptr()).collect();
+        let mut ptrs: Vec<*const std::os::raw::c_char> = cstrs.iter().map(|c| c.as_ptr()).collect();
         let llama_model = unsafe {
             llama_cpp_sys_2::llama_model_load_from_splits(
                 ptrs.as_mut_ptr(),
